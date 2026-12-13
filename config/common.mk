@@ -284,6 +284,23 @@ PRODUCT_PACKAGES += \
     NetworkStackOverlay \
     PermissionControllerOverlay
 
+# Device state policy for external display only
+ifeq ($(WITH_EXTERNAL_DISPLAY_ONLY),true)
+PRODUCT_PACKAGES += \
+    external-display-only
+
+PRODUCT_SYSTEM_SERVER_JARS_EXTRA += \
+    system_ext:external-display-only
+
+PRODUCT_PACKAGE_OVERLAYS += \
+    frameworks/opt/externaldisplayonly/overlay
+
+# Auto-enable the external display so the policy can promote it.
+# ExternalDisplayPolicy only honors this on eng and userdebug builds.
+PRODUCT_VENDOR_PROPERTIES += \
+    persist.sys.display.enable_on_connect.external=1
+endif
+
 # Translations
 CUSTOM_LOCALES += \
     ast_ES \
